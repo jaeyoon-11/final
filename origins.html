@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>단어의 어원 알아보기 - Origins</title>
+<style>
+
+@font-face {
+    font-family: 'Cafe24Simple';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Simplehae.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cafe24SuperMagic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/Cafe24Supermagic-Bold-v1.0.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+}
+
+img{
+    -webkit-user-drag:none;
+}
+
+body{
+    font-family:'Cafe24Simple';
+    overflow-x: hidden; 
+}
+
+.contents{
+    position:relative;
+    width:92%;
+    max-width:1400px;
+    min-width:1280px;
+    height:100%;
+    margin:auto;
+    box-sizing:border-box;
+}
+
+header{
+    position: fixed;   
+    top: 0;
+    left: 0;
+    right: 0;           
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        #FFF89C,
+        #FFFFFF
+    );
+    z-index: 1000;      
+}
+
+header .contents {
+    min-width: auto;
+    width: 92%;
+    max-width: 1400px;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top:38px;
+}
+
+.logo{
+    font-size:25px;
+    color:#002A3A;
+}
+
+.menu{
+    display:flex;
+    gap:90px;
+}
+
+.menu a{
+    font-size:25px;
+    color:#002A3A;
+    text-decoration:none;
+}
+
+#origins_start {
+    padding-top: 220px; 
+    padding-bottom: 120px;
+    text-align: center; 
+}
+
+.cloud_img {
+    display: inline-block;
+    max-width: 470px;  
+    width: 100%;       
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.5s ease; 
+}
+
+#word_grid_section {
+    padding-bottom: 120px; 
+}
+
+.grid_container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 80px 70px; 
+    max-width: 1300px; 
+    margin: 0 auto;
+}
+
+.grid_item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px; 
+    cursor: pointer; 
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease; 
+    will-change: transform, opacity;
+    contain: layout paint; 
+}
+
+body:not(.popup-active) .grid_item:hover {
+    transform: scale(1.08); 
+}
+
+.grid_item.selected {
+    transform: scale(1.08) !important;
+}
+
+.grid_item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; 
+}
+
+.fourth_link {
+    background: #FFFFFF; 
+    min-height: 250px;  
+    padding-top: 120px;    
+    padding-bottom: 100px; 
+    text-align: center; 
+}
+
+.link_text {
+    display: inline-block;
+    font-family: 'Cafe24Simple'; 
+    font-size: 29px;
+    color: #002A3A;
+    text-decoration: none;
+}
+
+.link_text:hover {
+    opacity: 0.8;
+}
+
+.dimmed {
+    opacity: 0.05 !important;
+    pointer-events: none; 
+}
+
+#explanation_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;          
+    pointer-events: none;   
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1); 
+    will-change: opacity; 
+}
+
+#explanation_overlay.active {
+    opacity: 1;
+    pointer-events: auto; 
+    cursor: pointer;      
+}
+
+#explanation_overlay img {
+    max-width: 600px;     
+    width: 90%;
+    height: auto;
+    object-fit: contain;
+}
+
+footer {
+    width: 100%;
+    background-color: #FFFFFF;                  
+    border-top: 0.7px solid #d6e7ff;            
+    padding: 30px 0;                            
+}
+
+footer .contents {
+    min-width: 1280px;                          
+    width: 92%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;             
+    align-items: center;                        
+}
+
+.footer_left, .footer_right {
+    font-family: 'Cafe24Simple';                
+    font-size: 15px;                            
+    color: #002A3A;                             
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="contents">
+        <div class="nav">
+            <div class="logo">
+                단어의 어원 알아보기
+            </div>
+            <div class="menu">
+                <a href="index.html">about</a>
+                <a href="origins.html">study</a>
+                <a href="game.html">game</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="origins_start">
+    <div class="contents">
+        <img src="cloud.png" alt="궁금한 단어를 클릭해보세요!" class="cloud_img" id="cloud">
+    </div>
+</section>
+
+<section id="word_grid_section">
+    <div class="contents">
+        <div class="grid_container">
+            
+            <div class="grid_item" id="light" data-pair="soldier" data-ex="moodex.png"><img src="light.png" alt="light"></div>
+            <div class="grid_item" id="letter" data-pair="spam" data-ex="spamex.png"><img src="letter.png" alt="letter"></div>
+            <div class="grid_item" id="bamboo" data-pair="caramel" data-ex="caramelex.png"><img src="bamboo.png" alt="bamboo"></div>
+            <div class="grid_item" id="spam" data-pair="letter" data-ex="spamex.png"><img src="spam.png" alt="spam"></div>
+
+            <div class="grid_item" id="margarine" data-pair="seashell" data-ex="margarineex.png"><img src="margarine.png" alt="margarine"></div>
+            <div class="grid_item" id="seashell" data-pair="margarine" data-ex="margarineex.png"><img src="seashell.png" alt="seashell"></div>
+            <div class="grid_item" id="tweezer" data-pair="pants" data-ex="pantsex.png"><img src="tweezer.png" alt="tweezer"></div>
+            <div class="grid_item" id="susong" data-pair="soda2" data-ex="sodaex.png"><img src="susong.png" alt="susong"></div>
+
+            <div class="grid_item" id="salad" data-pair="salt" data-ex="saltex.png"><img src="salad.png" alt="salad"></div>
+            <div class="grid_item" id="zipper" data-pair="boots" data-ex="zipperex.png"><img src="zipper.png" alt="zipper"></div>
+            <div class="grid_item" id="caramel" data-pair="bamboo" data-ex="caramelex.png"><img src="caramel.png" alt="caramel"></div>
+            <div class="grid_item" id="soda2" data-pair="susong" data-ex="sodaex.png"><img src="soda2.png" alt="soda2"></div>
+
+            <div class="grid_item" id="boots" data-pair="zipper" data-ex="zipperex.png"><img src="boots.png" alt="boots"></div>
+            <div class="grid_item" id="salt" data-pair="salad" data-ex="saltex.png"><img src="salt.png" alt="salt"></div>
+            <div class="grid_item" id="soldier" data-pair="light" data-ex="moodex.png"><img src="soldier.png" alt="soldier"></div>
+            <div class="grid_item" id="pants" data-pair="tweezer" data-ex="pantsex.png"><img src="pants.png" alt="pants"></div>
+
+        </div>
+    </div>
+</section>
+
+<section class="fourth_link">
+    <div class="contents">
+        <a href="game.html" class="link_text">
+            메모리 게임하러 가기->&rarr;
+        </a>
+    </div>
+</section>
+
+<div id="explanation_overlay">
+    <img src="" alt="설명 이미지" id="explanation_img">
+</div>
+
+<script>
+const cloud = document.getElementById('cloud');
+const gridItems = document.querySelectorAll('.grid_item');
+const overlay = document.getElementById('explanation_overlay');
+const overlayImg = document.getElementById('explanation_img');
+
+let activeTimeout = null; 
+let isPopupOpen = false;   
+
+gridItems.forEach(item => {
+    const exSrc = item.getAttribute('data-ex');
+    if (exSrc) {
+        const imgPreload = new Image();
+        imgPreload.src = exSrc;
+    }
+});
+
+gridItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        if (isPopupOpen || !item.hasAttribute('data-pair')) return;
+        
+        e.stopPropagation(); 
+        isPopupOpen = true;
+
+        document.body.classList.add('popup-active');
+
+        const myId = item.id;
+        const pairId = item.getAttribute('data-pair');
+        const exSrc = item.getAttribute('data-ex');
+
+        item.classList.add('selected');
+
+        gridItems.forEach(innerItem => {
+            if (innerItem.id !== myId && innerItem.id !== pairId) {
+                innerItem.classList.add('dimmed');
+            }
+        });
+
+        activeTimeout = setTimeout(() => {
+            cloud.classList.add('dimmed');
+            overlayImg.src = exSrc;
+            overlay.classList.add('active');
+        }, 1800);
+    });
+});
+
+document.addEventListener('click', () => {
+    if (!isPopupOpen) return;
+
+    clearTimeout(activeTimeout);
+
+    cloud.classList.remove('dimmed');
+    gridItems.forEach(item => item.classList.remove('dimmed'));
+    gridItems.forEach(item => item.classList.remove('selected'));
+    overlay.classList.remove('active');
+    
+    isPopupOpen = false;
+
+    setTimeout(() => {
+        if (!isPopupOpen) {
+            document.body.classList.remove('popup-active');
+        }
+    }, 400);
+});
+</script>
+
+<footer>
+    <div class="contents">
+        <div class="footer_left">웹인터렉션디자인</div>
+        <div class="footer_right">2026 인터렉션 단어의 어원 알아보기. All Rights Reserved.</div>
+    </div>
+</footer>
+
+</body>
+</html>

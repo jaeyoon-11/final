@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>단어의 어원 알아보기</title>
+<link rel="preload" as="image" href="gather.png">
+<style>
+
+@font-face {
+    font-family: 'Cafe24Simple';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.1/Cafe24Simplehae.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cafe24SuperMagic';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/Cafe24Supermagic-Bold-v1.0.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    user-select:none;
+}
+
+img{
+    -webkit-user-drag:none;
+}
+
+body{
+    font-family:'Cafe24Simple';
+    overflow-x: hidden; 
+    padding-top: 100px;
+}
+
+.contents{
+    position:relative;
+    width:92%;
+    max-width:1400px;
+    min-width:1280px;
+    height:100%;
+    margin:auto;
+    box-sizing:border-box;
+}
+
+header{
+    position: fixed;   
+    top: 0;
+    left: 0;
+    right: 0;           
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        #FFF89C,
+        #FFFFFF
+    );
+    z-index: 1000;      
+}
+
+header .contents {
+    min-width: auto;
+    width: 92%;
+    max-width: 1400px;
+}
+
+.magic{
+    font-family:'Cafe24SuperMagic';
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top:38px;
+}
+
+.logo{
+    font-size:25px;
+    color:#002A3A;
+}
+
+.menu{
+    display:flex;
+    gap:90px;
+}
+
+.menu a{
+    font-size:25px;
+    color:#002A3A;
+    text-decoration:none;
+}
+
+#about{
+    padding: 90px 0;
+}
+
+.gater{
+    display:block;
+    width:60%;
+    height:auto;
+    margin:0 auto;
+}
+
+.second_about{
+    background:#FFF89C;
+    height:290px;
+}
+
+.second_text{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    height:100%;
+    text-align:right;
+    font-family:'Cafe24Simple';
+    font-size:30px;
+    color:#002A3A;
+    line-height:1.35;
+}
+
+.third_text {
+    flex: 1;
+    text-align: left;
+    font-size: 30px;
+    color: #FFFFFF;
+    line-height: 1.35;
+    z-index: 2;
+}
+
+.highlight-font {
+    font-family: 'Cafe24SuperMagic' !important;
+}
+
+.third_about {
+    background: #029EDB;
+    min-height: 500px;
+    padding: 60px 0;
+    position: relative; 
+    z-index: 10; 
+}
+
+.third_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.third_images_wrap {
+    position: relative;
+    width: 500px;  
+    height: 400px; 
+    flex-shrink: 0;
+}
+
+.third_images_wrap img {
+    position: absolute;
+    object-fit: contain;
+}
+
+.img_susong {
+    top: -175px;   
+    right: 450px;
+    width: 400px;
+    z-index: 12;   
+}
+
+.img_arrow {
+    top: 190px;
+    left: -90px;
+    width: 190px;
+    transform: rotate(15deg); 
+    z-index: 11;
+}
+
+.img_soda {
+    bottom: -390px; 
+    right: -20px;
+    width: 520px;
+    z-index: 13;   
+}
+
+.fourth_link {
+    background: #FFFFFF; 
+    min-height: 400px;  
+    padding-top: 279px; 
+    padding-bottom: 60px; 
+    text-align: center; 
+}
+
+.fourth_link .contents {
+    min-width: auto;
+    width: 100%;
+}
+
+.link_text {
+    display: inline-block;
+    font-family: 'Cafe24Simple'; 
+    font-size: 30px;
+    color: #002A3A;
+    text-decoration: none; 
+    width: 100%;
+}
+
+.link_text:hover {
+    opacity: 0.8;
+}
+
+footer {
+    width: 100%;
+    background-color: #FFFFFF;                  
+    border-top: 0.7px solid #d6e7ff;            
+    padding: 30px 0;                            
+}
+
+footer .contents {
+    min-width: 1280px;                          
+    width: 92%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;             
+    align-items: center;                        
+}
+
+.footer_left, .footer_right {
+    font-family: 'Cafe24Simple';                
+    font-size: 15px;                            
+    color: #002A3A;                             
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="contents">
+        <div class="nav">
+            <div class="logo">
+                단어의 어원 알아보기
+            </div>
+            <div class="menu">
+                <a href="index.html">about</a>
+                <a href="origins.html">study</a>
+                <a href="game.html">game</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="contents">
+        <img src="gather.png"
+             width="1211"
+             height="1301"
+             alt="gater"
+             class="gater">
+    </div>
+</section>
+
+<section class="second_about">
+    <div class="contents">
+        <div class="second_text">
+            평소 아무 생각 없이 사용하는 단어들도<br>
+            알고 보면 예상치 못한 어원을 가진 경우가 많습니다.
+        </div>
+    </div>
+</section>
+
+<section class="third_about">
+    <div class="contents">
+        <div class="third_container">
+            <div class="third_text">
+                <span class="highlight-font">소다</span>는 <span class="highlight-font">수송나물</span>이라는 식물에서<br>
+                유래한 단어입니다.<br>
+                사람들은 이 식물을 태운 재에서 얻은<br>
+                탄산나트륨을 <span class="highlight-font">소다</span>라고 불렀고,<br>
+                이후 이 성분이 탄산수 제조에 사용되면서<br>
+                오늘날에는 탄산음료를 가리키는<br>
+                단어가 되었습니다.
+            </div>
+            <div class="third_images_wrap">
+                <img src="susong.png" alt="susong" class="img_susong">
+                <img src="arrow.png" alt="arrow" class="img_arrow">
+                <img src="soda.png" alt="soda" class="img_soda">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="fourth_link">
+    <div class="contents">
+        <a href="origins.html" class="link_text">
+            더 많은 어원들 보러가기->&rarr;
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div class="contents">
+        <div class="footer_left">웹인터렉션디자인</div>
+        <div class="footer_right">2026 인터렉션 단어의 어원 알아보기. All Rights Reserved.</div>
+    </div>
+</footer>
+
+</body>
+</html>
